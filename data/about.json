@@ -29,5 +29,13 @@
     "UV Unwrapping",
     "Retopology",
     "Weapon Modelling"
+  ],
+  "experience": [
+    {
+      "title": "Student",
+      "company": "Student",
+      "period": "Student",
+      "text": "Student"
+    }
   ]
 }
