@@ -14,6 +14,7 @@ const PAGES = [["portfolio", "Portfolio"], ["blog", "Blog"], ["about", "About me
 const current = document.body.dataset.page;
 
 function renderChrome() {
+  if (SITE.hero) document.documentElement.style.setProperty("--hero", `url("${SITE.hero}")`);
   const active = { project: "portfolio", post: "blog" }[current] || current;
   const links = PAGES.map(([h, l]) => `<a href="${h}.html" class="${active === h ? "active" : ""}">${l}</a>`).join("");
   $("#site-header").outerHTML = `<header class="site-header"><div class="wrap">
@@ -37,7 +38,8 @@ const pages = {
   project() {
     const p = PROJECTS.find(x => x.slug === param("p")) || PROJECTS[0];
     document.title = p.title + " | " + SITE.name;
-    $("#gallery").innerHTML = p.images.map(i => `<img src="${i}" alt="${esc(p.title)}" loading="lazy">`).join("");
+    const items = (p.gallery && p.gallery.length ? p.gallery : (p.images || []).map(i => ({ image: i, caption: "" })));
+    $("#gallery").innerHTML = items.filter(g => g && g.image).map(g => `<figure><img src="${g.image}" alt="${esc(g.caption || p.title)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
     $("#info").innerHTML = `<a class="back" href="portfolio.html">Back to portfolio</a><h1>${esc(p.title)}</h1>
       ${p.artstation ? `<a class="small" href="${p.artstation}" target="_blank" rel="noopener">View on ArtStation</a>` : ""}
       ${p.description.map(d => `<p>${esc(d)}</p>`).join("")}<hr><h3>Software used</h3>
