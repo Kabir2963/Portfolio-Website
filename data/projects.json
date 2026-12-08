@@ -4,23 +4,23 @@
       "title": "Interceptor Drone",
       "slug": "interceptor-drone",
       "year": "2026",
-      "thumb": "assets/images/Drone_01_Museum_001.png",
+      "thumb": "assets/images/InterceptorDrone/Drone_01_Museum_001.png",
       "gallery": [
         {
-          "image": "assets/images/Drone_01_Museum_001.png"
+          "image": "assets/images/InterceptorDrone/Drone_01_Museum_001.png"
         },
         {
-          "image": "assets/images/Drone_02_Chase.png"
+          "image": "assets/images/InterceptorDrone/Drone_02_Chase.png"
         },
         {
-          "image": "assets/images/Drone_03_Speed_FX_Motion.png"
+          "image": "assets/images/InterceptorDrone/Drone_03_Speed_FX_Motion.png"
         },
         {
-          "image": "assets/images/Drone_05_Speed_Breakdown_02.png",
+          "image": "assets/images/InterceptorDrone/Drone_05_Speed_Breakdown_02.png",
           "caption": "Breakdown"
         },
         {
-          "image": "assets/images/Drone_Reference.png",
+          "image": "assets/images/InterceptorDrone/Drone_Reference.png",
           "caption": "References"
         }
       ],
@@ -38,6 +38,15 @@
         "RizomUV",
         "Substance Painter",
         "Marmoset Toolbag"
+      ]
+    },
+    {
+      "title": "AR15",
+      "slug": "ar15",
+      "year": "2026",
+      "artstation": "https://www.artstation.com/artwork/QKOYEl",
+      "description": [
+        "Small project I finished recently, a fictional modular assault rifle: TGR-15 by Greypack Defence. This 5.56x45mm NATO rifle is designed for special operations use across multiple environments, featuring field applied snow camo and operator modifications for arctic conditions.  Many thanks to  https://www.artstation.com/timbergholz  his Ultimate Weapon Tutorial 2 and the community was incredibly helpful throughout this project."
       ]
     }
   ]
