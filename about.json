@@ -1,0 +1,44 @@
+{
+  "summary": "Write a short summary about yourself here. Mention your experience, the kind of work you do and what you are best at.",
+  "recommendations": [
+    {
+      "name": "Person Name",
+      "role": "Job title @ Company",
+      "date": "March 04, 2014",
+      "text": "Replace this with a recommendation from a colleague or client.",
+      "photo": ""
+    },
+    {
+      "name": "Second Person",
+      "role": "Job title @ Company",
+      "date": "May 12, 2015",
+      "text": "Add a second recommendation here.",
+      "photo": ""
+    }
+  ],
+  "software": [
+    "Blender",
+    "Substance Painter",
+    "Marmoset Toolbag",
+    "RizomUV",
+    "Plasticity",
+    "Moi3D"
+  ],
+  "skills": [
+    "3D Modelling",
+    "Texturing",
+    "High Poly Modelling",
+    "UV Unwrapping",
+    "Retopology",
+    "Weapon Modelling"
+  ],
+  "experience": [
+    {
+      "title": "Job title",
+      "company": "Company name",
+      "period": "2024 - present",
+      "text": "Describe what you did in this role.",
+      "logo": ""
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+media:
+  input: assets/images
+  output: assets/images
+
+content:
+  - name: site
+    label: Site settings
+    type: file
+    path: data/site.json
+    fields:
+      - { name: name, label: Site name, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: youtube, label: YouTube URL, type: string }
+      - { name: artstation, label: ArtStation URL, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+
+  - name: projects
+    label: Portfolio projects
+    type: file
+    path: data/projects.json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: slug, label: Slug (used in the URL, no spaces), type: string }
+          - { name: year, label: Year, type: string }
+          - { name: thumb, label: Thumbnail, type: image }
+          - { name: images, label: Gallery images, type: image, list: true }
+          - { name: artstation, label: ArtStation link, type: string }
+          - { name: description, label: Description (one item per paragraph), type: text, list: true }
+          - { name: software, label: Software used, type: string, list: true }
+
+  - name: posts
+    label: Blog posts
+    type: file
+    path: data/posts.json
+    fields:
+      - name: posts
+        label: Posts
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: slug, label: Slug (used in the URL, no spaces), type: string }
+          - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
+          - { name: summary, label: Summary, type: text }
+          - { name: body, label: Body, type: rich-text, options: { format: html } }
+
+  - name: about
+    label: About page
+    type: file
+    path: data/about.json
+    fields:
+      - { name: summary, label: Summary, type: text }
+      - name: recommendations
+        label: Recommendations
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string }
+          - { name: date, label: Date (as text), type: string }
+          - { name: text, label: Recommendation, type: text }
+          - { name: photo, label: Photo, type: image }
+      - { name: software, label: Software knowledge, type: string, list: true }
+      - { name: skills, label: Skills, type: string, list: true }
+      - name: experience
+        label: Productions & experience
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Job title, type: string }
+          - { name: company, label: Company, type: string }
+          - { name: period, label: Period, type: string }
+          - { name: text, label: Description, type: text }
+          - { name: logo, label: Logo, type: image }

@@ -1,0 +1,29 @@
+{
+  "projects": [
+    {
+      "slug": "interceptor-drone",
+      "title": "Interceptor Drone",
+      "year": "2026",
+      "thumb": "assets/images/drone-1.jpg",
+      "images": [
+        "assets/images/drone-1.jpg",
+        "assets/images/drone-2.jpg"
+      ],
+      "artstation": "https://www.artstation.com/javi",
+      "description": [
+        "Behold, my first project made using Plasticity!",
+        "The goal here was simple, to get comfortable with the CAD to game ready workflow and end up with something eye candy. I've always been a sucker for military hardware, so an interceptor drone felt like an unique pick due to its shapes. Two things I struggled with the most was understanding the CAD to game ready workflow and texturing. I'm really happy with the outcome.",
+        "I made this during my apprenticeship under Javier, and a big thank you to him for being so patient with me. XD",
+        "Got the Shahed drone model (the small drone at a distance) from @Rudy on Sketchfab"
+      ],
+      "software": [
+        "Plasticity",
+        "Moi3D",
+        "Blender",
+        "RizomUV",
+        "Substance Painter",
+        "Marmoset Toolbag"
+      ]
+    }
+  ]
+}
