@@ -1,25 +1,11 @@
 {
   "posts": [
     {
+      "title": "Coming Soon",
       "slug": "three-lessons",
-      "title": "Three lessons from our last project",
       "date": "2026-12-01",
       "summary": "What went well, what didn't, and what we changed.",
-      "body": "<p>After every project we hold a review. Here are the three takeaways from the latest one.</p>\n<h2>Share references early</h2><p>Misaligned expectations cost more than any technical problem.</p>\n<h2>Review in the engine</h2><p>Screenshots hide issues that show up in real time.</p>\n<h2>Keep milestones small</h2><p>Smaller handoffs make feedback faster and cheaper.</p>"
-    },
-    {
-      "slug": "production-pipeline",
-      "title": "My production pipeline, start to finish",
-      "date": "2026-11-18",
-      "summary": "How a project moves from first brief to final delivery.",
-      "body": "<p>Write your pipeline overview here.</p><h2>Brief and references</h2><p>Describe this step.</p><h2>Modelling and texturing</h2><p>Describe this step.</p><h2>Engine delivery</h2><p>Describe this step.</p>"
-    },
-    {
-      "slug": "hello-world",
-      "title": "Hello, world",
-      "date": "2026-11-02",
-      "summary": "Why we started this blog and what you can expect from it.",
-      "body": "<p>Welcome to the blog.</p><h2>Why this blog</h2><p>Explain why you started it.</p><h2>What to expect</h2><p>Describe what you will write about.</p>"
+      "body": "<p>After every project we hold a review. Here are the three takeaways from the latest one.</p><h2>Share references early</h2><p>Non quia non quisquam exercitationem in iusto. Qui velit veritatis ea omnis nostrum. Corporis vero et quisquam amet laboriosam. Excepturi corporis est tempore optio et modi. Hic cumque dolorem accusamus molestiae est et.</p><p>Et magni tempora et nihil quibusdam voluptatem ad id. Ex aspernatur quos necessitatibus quo enim animi voluptas officiis. Id quos quisquam ad. Beatae voluptatum possimus sunt velit consequatur incidunt. Earum ex ut magni maxime expedita. Beatae commodi est blanditiis.</p><p>Delectus iste minima rem quo aut velit quia sint. Commodi molestiae vero dolor et amet tempora. Quis quae rerum soluta voluptatibus. Sequi autem adipisci necessitatibus a dignissimos. Sit reiciendis est qui officia aut sed ut.</p><h2>Review in the engine</h2><p>Non quia non quisquam exercitationem in iusto. Qui velit veritatis ea omnis nostrum. Corporis vero et quisquam amet laboriosam. Excepturi corporis est tempore optio et modi. Hic cumque dolorem accusamus molestiae est et.</p><p>Et magni tempora et nihil quibusdam voluptatem ad id. Ex aspernatur quos necessitatibus quo enim animi voluptas officiis. Id quos quisquam ad. Beatae voluptatum possimus sunt velit consequatur incidunt. Earum ex ut magni maxime expedita. Beatae commodi est blanditiis.</p><p>Delectus iste minima rem quo aut velit quia sint. Commodi molestiae vero dolor et amet tempora. Quis quae rerum soluta voluptatibus. Sequi autem adipisci necessitatibus a dignissimos. Sit reiciendis est qui officia aut sed ut.</p><h2>Keep milestones small</h2><p>Non quia non quisquam exercitationem in iusto. Qui velit veritatis ea omnis nostrum. Corporis vero et quisquam amet laboriosam. Excepturi corporis est tempore optio et modi. Hic cumque dolorem accusamus molestiae est et.</p><p>Et magni tempora et nihil quibusdam voluptatem ad id. Ex aspernatur quos necessitatibus quo enim animi voluptas officiis. Id quos quisquam ad. Beatae voluptatum possimus sunt velit consequatur incidunt. Earum ex ut magni maxime expedita. Beatae commodi est blanditiis.</p><p>Delectus iste minima rem quo aut velit quia sint. Commodi molestiae vero dolor et amet tempora. Quis quae rerum soluta voluptatibus. Sequi autem adipisci necessitatibus a dignissimos. Sit reiciendis est qui officia aut sed ut.</p>"
     }
   ]
 }
