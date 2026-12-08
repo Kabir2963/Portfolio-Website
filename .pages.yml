@@ -1,0 +1,52 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: cover
+        type: image
+      - name: seo
+        component: seo
+      - name: body
+        type: rich-text
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: data/settings.json
+    fields:
+      - name: title
+        type: string
+      - name: seo
+        component: seo
+
+components:
+  seo:
+    type: object
+    fields:
+      - name: description
+        type: text
+      - name: image
+        type: image
+
+actions:
+  - name: deploy
+    label: Deploy site
+    workflow: deploy.yml
+
+settings:
+  content:
+    merge: true
