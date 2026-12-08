@@ -13,6 +13,7 @@ content:
       - { name: youtube, label: YouTube URL, type: string }
       - { name: artstation, label: ArtStation URL, type: string }
       - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: hero, label: Landing page image, type: image }
 
   - name: projects
     label: Portfolio projects
@@ -28,7 +29,14 @@ content:
           - { name: slug, label: Slug (used in the URL, no spaces), type: string }
           - { name: year, label: Year, type: string }
           - { name: thumb, label: Thumbnail, type: image }
-          - { name: images, label: Gallery images, type: image, list: true }
+          - name: gallery
+            label: Gallery (image + caption)
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: caption, label: Caption (shown below the image), type: text }
+          - { name: images, label: Old gallery images (delete once moved to Gallery above), type: image, list: true }
           - { name: artstation, label: ArtStation link, type: string }
           - { name: description, label: Description (one item per paragraph), type: text, list: true }
           - { name: software, label: Software used, type: string, list: true }
