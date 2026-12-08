@@ -47,7 +47,12 @@
       "artstation": "https://www.artstation.com/artwork/QKOYEl",
       "description": [
         "Small project I finished recently, a fictional modular assault rifle: TGR-15 by Greypack Defence. This 5.56x45mm NATO rifle is designed for special operations use across multiple environments, featuring field applied snow camo and operator modifications for arctic conditions.  Many thanks to  https://www.artstation.com/timbergholz  his Ultimate Weapon Tutorial 2 and the community was incredibly helpful throughout this project."
-      ]
+      ],
+      "specs": {
+        "materials": "1",
+        "texture_size": "2048x2048",
+        "workflow": "PBR Metal/Roughness"
+      }
     }
   ]
 }
