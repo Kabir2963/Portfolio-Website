@@ -5,12 +5,24 @@
       "slug": "interceptor-drone",
       "year": "2026",
       "thumb": "assets/images/Drone_01_Museum_001.png",
-      "images": [
-        "assets/images/Drone_01_Museum_001.png",
-        "assets/images/Drone_02_Chase.png",
-        "assets/images/Drone_03_Speed_FX_Motion.png",
-        "assets/images/Drone_05_Speed_Breakdown_02.png",
-        "assets/images/Drone_Reference.png"
+      "gallery": [
+        {
+          "image": "assets/images/Drone_01_Museum_001.png"
+        },
+        {
+          "image": "assets/images/Drone_02_Chase.png"
+        },
+        {
+          "image": "assets/images/Drone_03_Speed_FX_Motion.png"
+        },
+        {
+          "image": "assets/images/Drone_05_Speed_Breakdown_02.png",
+          "caption": "Breakdown"
+        },
+        {
+          "image": "assets/images/Drone_Reference.png",
+          "caption": "References"
+        }
       ],
       "artstation": "https://www.artstation.com/javi",
       "description": [
