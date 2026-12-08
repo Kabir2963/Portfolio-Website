@@ -10,6 +10,18 @@ const ICON = {
   fb: '<svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4 2-4 4v2H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6l-4.7-6.2L5.5 21h-3l7-8L2.3 3h6.2l4.2 5.7zm-1 16.2h1.7L7.6 4.7H5.8z"/></svg>'
 };
+const SPEC_ICONS = {
+  triangles: '<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></svg>',
+  materials: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 12L12 4M4 20L20 4M12 20l8-8"/></svg>',
+  texture_size: '<svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>',
+  workflow: '<svg viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-4 2-4 4s-1 3-2 4c3 1 7 0 7-4"/></svg>',
+  target_engine: '<svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>'
+};
+const SPECS = [["triangles", "Triangles"], ["materials", "Materials"], ["texture_size", "Texture Size"], ["workflow", "Workflow"], ["target_engine", "Target Engine"]];
+const specRows = sp => {
+  const rows = SPECS.filter(([k]) => sp && sp[k]).map(([k, l]) => `<li>${SPEC_ICONS[k]}<span class="k">${l}:</span><span class="v">${esc(sp[k])}</span></li>`).join("");
+  return rows ? `<hr><ul class="specs">${rows}</ul>` : "";
+};
 const PAGES = [["portfolio", "Portfolio"], ["blog", "Blog"], ["about", "About me"]];
 const current = document.body.dataset.page;
 
@@ -43,7 +55,7 @@ const pages = {
     $("#info").innerHTML = `<a class="back" href="portfolio.html">Back to portfolio</a><h1>${esc(p.title)}</h1>
       ${p.artstation ? `<a class="small" href="${p.artstation}" target="_blank" rel="noopener">View on ArtStation</a>` : ""}
       ${p.description.map(d => `<p>${esc(d)}</p>`).join("")}<hr><h3>Software used</h3>
-      <div class="tags">${p.software.map(s => `<span>${esc(s)}</span>`).join("")}</div>`;
+      <div class="tags">${(p.software || []).map(s => `<span>${esc(s)}</span>`).join("")}</div>${specRows(p.specs)}`;
   },
   blog() {
     $("#posts").innerHTML = POSTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map((p, i) =>
