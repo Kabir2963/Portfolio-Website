@@ -38,7 +38,12 @@
         "RizomUV",
         "Substance Painter",
         "Marmoset Toolbag"
-      ]
+      ],
+      "specs": {
+        "materials": "1",
+        "texture_size": "2048x2048",
+        "workflow": "PBR Metal/Roughness"
+      }
     },
     {
       "title": "AR15",
