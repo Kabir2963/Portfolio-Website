@@ -14,7 +14,7 @@ const PAGES = [["portfolio", "Portfolio"], ["blog", "Blog"], ["about", "About me
 const current = document.body.dataset.page;
 
 function renderChrome() {
-  if (SITE.hero) document.documentElement.style.setProperty("--hero", `url("${SITE.hero}")`);
+  if (SITE.hero) document.documentElement.style.setProperty("--hero", `url("${new URL(SITE.hero.replace(/^\//, ""), document.baseURI).href}")`);
   const active = { project: "portfolio", post: "blog" }[current] || current;
   const links = PAGES.map(([h, l]) => `<a href="${h}.html" class="${active === h ? "active" : ""}">${l}</a>`).join("");
   $("#site-header").outerHTML = `<header class="site-header"><div class="wrap">
