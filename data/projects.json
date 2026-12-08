@@ -1,13 +1,13 @@
 {
   "projects": [
     {
-      "slug": "interceptor-drone",
       "title": "Interceptor Drone",
+      "slug": "interceptor-drone",
       "year": "2026",
-      "thumb": "assets/images/drone-1.jpg",
+      "thumb": "assets/images/Drone_01_Museum_001.png",
       "images": [
-        "assets/images/drone-1.jpg",
-        "assets/images/drone-2.jpg"
+        "assets/images/Drone_01_Museum_001.png",
+        "assets/images/Drone_02_Chase.png"
       ],
       "artstation": "https://www.artstation.com/javi",
       "description": [
