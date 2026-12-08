@@ -35,7 +35,7 @@ h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:800}
 .socials svg{width:18px;height:18px;fill:currentColor}
 .socials svg.line{fill:none;stroke:currentColor;stroke-width:2}
 .copy{color:var(--muted);font-size:.9rem;margin-top:28px}
-.hero{min-height:calc(100vh - 62px);display:flex;align-items:flex-end;padding-bottom:90px;background:linear-gradient(180deg,rgba(10,11,13,.5),var(--bg) 92%),url(../assets/images/hero.jpg) center/cover no-repeat}
+.hero{min-height:calc(100vh - 62px);display:flex;align-items:flex-end;padding-bottom:90px;background:linear-gradient(180deg,rgba(10,11,13,.5),var(--bg) 92%),var(--hero,url(../assets/images/hero.jpg)) center/cover no-repeat}
 .hero h1{max-width:960px;font-size:clamp(3rem,8vw,6rem)}
 .hero p{color:#b4b6bd;max-width:560px;font-size:1.15rem;margin:22px 0 32px}
 .hero .btns{display:flex;gap:16px;flex-wrap:wrap}
@@ -48,6 +48,8 @@ h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:800}
 .card span{color:var(--muted);font-size:.9rem}
 .project{display:grid;grid-template-columns:1fr 360px;gap:12px;padding-top:24px;align-items:start}
 .gallery{display:grid;gap:12px}
+.gallery figure{margin:0}
+.gallery figcaption{color:var(--muted);font-size:.95rem;padding:10px 2px 22px}
 .panel{background:var(--panel);border:1px solid var(--line);padding:24px}
 .project .panel{position:sticky;top:86px}
 .panel .back{color:var(--muted);font-size:.85rem}
