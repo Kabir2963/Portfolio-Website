@@ -40,6 +40,15 @@ content:
           - { name: artstation, label: ArtStation link, type: string }
           - { name: description, label: Description (one item per paragraph), type: text, list: true }
           - { name: software, label: Software used, type: string, list: true }
+          - name: specs
+            label: Technical details
+            type: object
+            fields:
+              - { name: triangles, label: Triangles, type: string }
+              - { name: materials, label: Materials, type: string }
+              - { name: texture_size, label: Texture Size, type: string }
+              - { name: workflow, label: Workflow, type: string }
+              - { name: target_engine, label: Target Engine, type: string }
 
   - name: posts
     label: Blog posts
