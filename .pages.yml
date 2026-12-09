@@ -43,7 +43,37 @@ content:
               - { name: caption, label: Caption (shown below the image), type: text }
           - { name: artstation, label: ArtStation link, type: string }
           - { name: description, label: Description (one item per paragraph), type: text, list: true }
-          - { name: software, label: Software used, type: string, list: true }
+          - name: software
+            label: Software used
+            type: select
+            options:
+              multiple: true
+              values:
+                - Blender
+                - Plasticity
+                - Moi3D
+                - Maya
+                - 3ds Max
+                - ZBrush
+                - Houdini
+                - Fusion 360
+                - SolidWorks
+                - Rhino
+                - Cinema 4D
+                - RizomUV
+                - TopoGun
+                - Substance Painter
+                - Substance Designer
+                - Quixel Mixer
+                - Marmoset Toolbag
+                - KeyShot
+                - Marvelous Designer
+                - Photoshop
+                - Unreal Engine
+                - Unity
+                - Sketchfab
+                - After Effects
+                - DaVinci Resolve
           - name: specs
             label: Technical details
             type: object
