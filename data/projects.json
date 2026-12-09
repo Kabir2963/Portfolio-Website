@@ -57,8 +57,11 @@
       "title": "AR15",
       "slug": "ar15",
       "year": "2026",
-      "thumb": "assets/images/Magazine Cover.png",
+      "thumb": "assets/images/Untitled_Main Camera 1 - Side View_FullQuality_001.png",
       "gallery": [
+        {
+          "image": "assets/images/Magazine Cover.png"
+        },
         {
           "image": "assets/images/Untitled_Main Camera 2 - Angled Shot 2_FullQuality.png"
         },
