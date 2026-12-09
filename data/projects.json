@@ -58,6 +58,11 @@
       "slug": "ar15",
       "year": "2026",
       "thumb": "assets/images/Magazine Cover.png",
+      "gallery": [
+        {
+          "image": "assets/images/POV_Holosight.png"
+        }
+      ],
       "artstation": "https://www.artstation.com/artwork/QKOYEl",
       "description": [
         "Small project I finished recently, a fictional modular assault rifle: TGR-15 by Greypack Defence. This 5.56x45mm NATO rifle is designed for special operations use across multiple environments, featuring field applied snow camo and operator modifications for arctic conditions.  Many thanks to  https://www.artstation.com/timbergholz  his Ultimate Weapon Tutorial 2 and the community was incredibly helpful throughout this project."
@@ -65,7 +70,7 @@
       "specs": {
         "triangles": "~ 115k",
         "materials": "5",
-        "texture_size": "1 - 2048x2048, 2 - 4096x4096, 1 -  256/1024",
+        "texture_size": "1 - 2k, 2 - 4k, 1 - 256x1024",
         "workflow": "PBR Metal/Roughness"
       }
     }
