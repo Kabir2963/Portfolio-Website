@@ -44,6 +44,13 @@ function renderChrome() {
 }
 
 const pages = {
+  index() {
+    const h = $(".hero"); if (!h) return;
+    if (SITE.hero_title) $("h1", h).textContent = SITE.hero_title;
+    if (SITE.hero_text) $("p", h).textContent = SITE.hero_text;
+    if (SITE.hero_button_1) $(".btn:not(.ghost)", h).textContent = SITE.hero_button_1;
+    if (SITE.hero_button_2) $(".btn.ghost", h).textContent = SITE.hero_button_2;
+  },
   portfolio() {
     $("#grid").innerHTML = PROJECTS.filter(p => !p.is_hidden).map(p => `<a class="card" href="project.html?p=${p.slug}"><div class="thumb"><img src="${p.thumb}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3><span>${p.year}</span></a>`).join("");
   },
