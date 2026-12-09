@@ -25,6 +25,7 @@ content:
         type: object
         list: true
         fields:
+          - { name: is_hidden, label: Hide this project from the site, type: boolean }
           - { name: title, label: Title, type: string }
           - { name: slug, label: Slug (used in the URL, no spaces), type: string }
           - { name: year, label: Year, type: string }
@@ -36,7 +37,6 @@ content:
             fields:
               - { name: image, label: Image, type: image }
               - { name: caption, label: Caption (shown below the image), type: text }
-          - { name: images, label: Old gallery images (delete once moved to Gallery above), type: image, list: true }
           - { name: artstation, label: ArtStation link, type: string }
           - { name: description, label: Description (one item per paragraph), type: text, list: true }
           - { name: software, label: Software used, type: string, list: true }
@@ -60,6 +60,7 @@ content:
         type: object
         list: true
         fields:
+          - { name: is_hidden, label: Hide this post from the site, type: boolean }
           - { name: title, label: Title, type: string }
           - { name: slug, label: Slug (used in the URL, no spaces), type: string }
           - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
@@ -71,24 +72,31 @@ content:
     type: file
     path: data/about.json
     fields:
+      - { name: hide_summary, label: Hide Summary section, type: boolean }
       - { name: summary, label: Summary, type: text }
+      - { name: hide_recommendations, label: Hide Recommendations section, type: boolean }
       - name: recommendations
         label: Recommendations
         type: object
         list: true
         fields:
+          - { name: is_hidden, label: Hide this recommendation, type: boolean }
           - { name: name, label: Name, type: string }
           - { name: role, label: Role, type: string }
           - { name: date, label: Date (as text), type: string }
           - { name: text, label: Recommendation, type: text }
           - { name: photo, label: Photo, type: image }
+      - { name: hide_software, label: Hide Software Knowledge section, type: boolean }
       - { name: software, label: Software knowledge, type: string, list: true }
+      - { name: hide_skills, label: Hide Skills section, type: boolean }
       - { name: skills, label: Skills, type: string, list: true }
+      - { name: hide_experience, label: Hide Productions & Experience section, type: boolean }
       - name: experience
         label: Productions & experience
         type: object
         list: true
         fields:
+          - { name: is_hidden, label: Hide this entry, type: boolean }
           - { name: title, label: Job title, type: string }
           - { name: company, label: Company, type: string }
           - { name: period, label: Period, type: string }
