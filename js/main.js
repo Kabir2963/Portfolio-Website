@@ -45,24 +45,28 @@ function renderChrome() {
 
 const pages = {
   portfolio() {
-    $("#grid").innerHTML = PROJECTS.map(p => `<a class="card" href="project.html?p=${p.slug}"><div class="thumb"><img src="${p.thumb}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3><span>${p.year}</span></a>`).join("");
+    $("#grid").innerHTML = PROJECTS.filter(p => !p.hidden).map(p => `<a class="card" href="project.html?p=${p.slug}"><div class="thumb"><img src="${p.thumb}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3><span>${p.year}</span></a>`).join("");
   },
   project() {
-    const p = PROJECTS.find(x => x.slug === param("p")) || PROJECTS[0];
+    const vis = PROJECTS.filter(x => !x.hidden);
+    const p = vis.find(x => x.slug === param("p")) || vis[0];
+    if (!p) { $("#gallery").innerHTML = ""; $("#info").innerHTML = '<a class="back" href="portfolio.html">Back to portfolio</a><p>Project not found.</p>'; return; }
     document.title = p.title + " | " + SITE.name;
     const items = (p.gallery && p.gallery.length ? p.gallery : (p.images || []).map(i => ({ image: i, caption: "" })));
     $("#gallery").innerHTML = items.filter(g => g && g.image).map(g => `<figure><img src="${g.image}" alt="${esc(g.caption || p.title)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
     $("#info").innerHTML = `<a class="back" href="portfolio.html">Back to portfolio</a><h1>${esc(p.title)}</h1>
       ${p.artstation ? `<a class="small" href="${p.artstation}" target="_blank" rel="noopener">View on ArtStation</a>` : ""}
-      ${p.description.map(d => `<p>${esc(d)}</p>`).join("")}<hr><h3>Software used</h3>
+      ${(p.description || []).map(d => `<p>${esc(d)}</p>`).join("")}<hr><h3>Software used</h3>
       <div class="tags">${(p.software || []).map(s => `<span>${esc(s)}</span>`).join("")}</div>${specRows(p.specs)}`;
   },
   blog() {
-    $("#posts").innerHTML = POSTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map((p, i) =>
+    $("#posts").innerHTML = POSTS.filter(p => !p.hidden).sort((a, b) => b.date.localeCompare(a.date)).map((p, i) =>
       `<a class="post-item ${i === 0 ? "latest" : ""}" href="post.html?p=${p.slug}"><time>${fmtDate(p.date)}</time><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p></a>`).join("");
   },
   post() {
-    const p = POSTS.find(x => x.slug === param("p")) || POSTS[0];
+    const vis = POSTS.filter(x => !x.hidden);
+    const p = vis.find(x => x.slug === param("p")) || vis[0];
+    if (!p) { $("#title").textContent = "Post not found"; $("#body").innerHTML = ""; $("#toc").innerHTML = ""; return; }
     document.title = p.title + " | " + SITE.name;
     $("#title").textContent = p.title;
     $("#date").textContent = fmtDate(p.date);
@@ -83,8 +87,10 @@ const pages = {
     hs.forEach(h => io.observe(h));
   },
   about() {
-    $("#summary").textContent = ABOUT.summary;
-    const R = ABOUT.recommendations; let n = 0, timer;
+    const hideSec = (sel, off) => { if (off) $(sel).closest(".section").hidden = true; };
+    $("#summary").textContent = ABOUT.summary || "";
+    hideSec("#summary", ABOUT.hide_summary || !ABOUT.summary);
+    const R = (ABOUT.recommendations || []).filter(r => !r.hidden); let n = 0, timer;
     const show = i => {
       n = i; const r = R[i];
       $("#reco").innerHTML = `<div class="reco-top"><div class="avatar">${r.photo ? `<img src="${r.photo}" alt="">` : esc(r.name[0])}</div><div><b>${esc(r.name)}</b><small>${esc(r.role)}</small><small>${esc(r.date)}</small></div></div><p>&ldquo;${esc(r.text)}&rdquo;</p>`;
@@ -92,12 +98,17 @@ const pages = {
     };
     $("#dots").innerHTML = R.map((_, i) => `<button aria-label="Recommendation ${i + 1}"></button>`).join("");
     document.querySelectorAll("#dots button").forEach((b, i) => b.onclick = () => { clearInterval(timer); show(i); });
-    show(0);
+    if (R.length) show(0);
+    hideSec("#reco", ABOUT.hide_recommendations || !R.length);
     if (R.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((n + 1) % R.length), 7000);
     const tags = a => a.map(s => `<span>${esc(s)}</span>`).join("");
-    $("#software").innerHTML = tags(ABOUT.software);
-    $("#skills").innerHTML = tags(ABOUT.skills);
-    $("#jobs").innerHTML = ABOUT.experience.map(j => `<div class="job"><div class="avatar">${j.logo ? `<img src="${j.logo}" alt="">` : esc(j.company[0])}</div><div><h3>${esc(j.title)}</h3><p>${esc(j.company)}</p><p>${esc(j.period)}</p><p>${esc(j.text)}</p></div></div>`).join("");
+    const sw = ABOUT.software || [], sk = ABOUT.skills || [], xp = (ABOUT.experience || []).filter(j => !j.hidden);
+    $("#software").innerHTML = tags(sw);
+    $("#skills").innerHTML = tags(sk);
+    hideSec("#software", ABOUT.hide_software || !sw.length);
+    hideSec("#skills", ABOUT.hide_skills || !sk.length);
+    hideSec("#jobs", ABOUT.hide_experience || !xp.length);
+    $("#jobs").innerHTML = xp.map(j => `<div class="job"><div class="avatar">${j.logo ? `<img src="${j.logo}" alt="">` : esc(j.company[0])}</div><div><h3>${esc(j.title)}</h3><p>${esc(j.company)}</p><p>${esc(j.period)}</p><p>${esc(j.text)}</p></div></div>`).join("");
   },
   contact() {
     $("#form").addEventListener("submit", e => {
