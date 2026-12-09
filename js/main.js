@@ -15,11 +15,16 @@ const SPEC_ICONS = {
   materials: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 12L12 4M4 20L20 4M12 20l8-8"/></svg>',
   texture_size: '<svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>',
   workflow: '<svg viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-4 2-4 4s-1 3-2 4c3 1 7 0 7-4"/></svg>',
+  collaborators: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 2.5 3 6"/></svg>',
   target_engine: '<svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>'
 };
 const SPECS = [["triangles", "Triangles"], ["materials", "Materials"], ["texture_size", "Texture Size"], ["workflow", "Workflow"], ["target_engine", "Target Engine"]];
 const specRows = sp => {
-  const rows = SPECS.filter(([k]) => sp && sp[k]).map(([k, l]) => `<li>${SPEC_ICONS[k]}<span class="k">${l}:</span><span class="v">${esc(sp[k])}</span></li>`).join("");
+  if (!sp) return "";
+  let rows = SPECS.filter(([k]) => sp[k]).map(([k, l]) => `<li>${SPEC_ICONS[k]}<span class="k">${l}:</span><span class="v">${esc(sp[k])}</span></li>`).join("");
+  const people = (sp.collaborators || []).filter(c => c && c.name).map(c =>
+    /^(https?:|mailto:)/i.test(c.link || "") ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name));
+  if (people.length) rows += `<li>${SPEC_ICONS.collaborators}<span class="k">Collaborators:</span><span class="v">${people.join(", ")}</span></li>`;
   return rows ? `<hr><ul class="specs">${rows}</ul>` : "";
 };
 const PAGES = [["portfolio", "Portfolio"], ["blog", "Blog"], ["about", "About me"]];
