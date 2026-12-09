@@ -66,6 +66,12 @@
           "image": "assets/images/Untitled_Main Camera 2 - Angled Shot 2_FullQuality.png"
         },
         {
+          "image": "assets/images/Untitled_Main Camera 2 - Toppp_FullQuality_001.png"
+        },
+        {
+          "image": "assets/images/Untitled_Main Camera 2 - Toppp_FullQuality_002.png"
+        },
+        {
           "image": "assets/images/Untitled_Main Camera 1 - Side View_FullQuality_001.png"
         },
         {
@@ -78,16 +84,12 @@
           "image": "assets/images/TopView_1.png"
         },
         {
-          "image": "assets/images/POV_Ironsight.png"
+          "image": "assets/images/POV_Ironsight.png",
+          "caption": "Ironsights POV"
         },
         {
-          "image": "assets/images/POV_Holosight.png"
-        },
-        {
-          "image": "assets/images/Untitled_Main Camera 2 - Toppp_FullQuality_001.png"
-        },
-        {
-          "image": "assets/images/Untitled_Main Camera 2 - Toppp_FullQuality_002.png"
+          "image": "assets/images/POV_Holosight.png",
+          "caption": "Holosights POV"
         },
         {
           "image": "assets/images/wire_Main Camera 2 - Toppp_FullQuality_002.png",
