@@ -63,6 +63,8 @@ h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:800}
 .specs svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .specs .k{color:#fff;font-weight:600}
 .specs .v{color:#c7c9d0}
+.specs .v a{color:var(--green-text);text-decoration:underline;text-underline-offset:3px}
+.specs .v a:hover{color:var(--text)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{background:var(--chip);color:#c7c9d0;font-size:.82rem;padding:6px 12px}
 .posts{max-width:760px;border-top:1px solid var(--line)}
