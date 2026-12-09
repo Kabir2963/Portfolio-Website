@@ -45,14 +45,14 @@ function renderChrome() {
 
 const pages = {
   portfolio() {
-    $("#grid").innerHTML = PROJECTS.filter(p => !p.hidden).map(p => `<a class="card" href="project.html?p=${p.slug}"><div class="thumb"><img src="${p.thumb}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3><span>${p.year}</span></a>`).join("");
+    $("#grid").innerHTML = PROJECTS.filter(p => !p.is_hidden).map(p => `<a class="card" href="project.html?p=${p.slug}"><div class="thumb"><img src="${p.thumb}" alt="${esc(p.title)}" loading="lazy"></div><h3>${esc(p.title)}</h3><span>${p.year}</span></a>`).join("");
   },
   project() {
-    const vis = PROJECTS.filter(x => !x.hidden);
+    const vis = PROJECTS.filter(x => !x.is_hidden);
     const p = vis.find(x => x.slug === param("p")) || vis[0];
     if (!p) { $("#gallery").innerHTML = ""; $("#info").innerHTML = '<a class="back" href="portfolio.html">Back to portfolio</a><p>Project not found.</p>'; return; }
     document.title = p.title + " | " + SITE.name;
-    const items = (p.gallery && p.gallery.length ? p.gallery : (p.images || []).map(i => ({ image: i, caption: "" })));
+    const items = p.gallery || [];
     $("#gallery").innerHTML = items.filter(g => g && g.image).map(g => `<figure><img src="${g.image}" alt="${esc(g.caption || p.title)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
     $("#info").innerHTML = `<a class="back" href="portfolio.html">Back to portfolio</a><h1>${esc(p.title)}</h1>
       ${p.artstation ? `<a class="small" href="${p.artstation}" target="_blank" rel="noopener">View on ArtStation</a>` : ""}
@@ -60,11 +60,11 @@ const pages = {
       <div class="tags">${(p.software || []).map(s => `<span>${esc(s)}</span>`).join("")}</div>${specRows(p.specs)}`;
   },
   blog() {
-    $("#posts").innerHTML = POSTS.filter(p => !p.hidden).sort((a, b) => b.date.localeCompare(a.date)).map((p, i) =>
+    $("#posts").innerHTML = POSTS.filter(p => !p.is_hidden).sort((a, b) => b.date.localeCompare(a.date)).map((p, i) =>
       `<a class="post-item ${i === 0 ? "latest" : ""}" href="post.html?p=${p.slug}"><time>${fmtDate(p.date)}</time><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p></a>`).join("");
   },
   post() {
-    const vis = POSTS.filter(x => !x.hidden);
+    const vis = POSTS.filter(x => !x.is_hidden);
     const p = vis.find(x => x.slug === param("p")) || vis[0];
     if (!p) { $("#title").textContent = "Post not found"; $("#body").innerHTML = ""; $("#toc").innerHTML = ""; return; }
     document.title = p.title + " | " + SITE.name;
@@ -90,7 +90,7 @@ const pages = {
     const hideSec = (sel, off) => { if (off) $(sel).closest(".section").hidden = true; };
     $("#summary").textContent = ABOUT.summary || "";
     hideSec("#summary", ABOUT.hide_summary || !ABOUT.summary);
-    const R = (ABOUT.recommendations || []).filter(r => !r.hidden); let n = 0, timer;
+    const R = (ABOUT.recommendations || []).filter(r => !r.is_hidden); let n = 0, timer;
     const show = i => {
       n = i; const r = R[i];
       $("#reco").innerHTML = `<div class="reco-top"><div class="avatar">${r.photo ? `<img src="${r.photo}" alt="">` : esc(r.name[0])}</div><div><b>${esc(r.name)}</b><small>${esc(r.role)}</small><small>${esc(r.date)}</small></div></div><p>&ldquo;${esc(r.text)}&rdquo;</p>`;
@@ -102,7 +102,7 @@ const pages = {
     hideSec("#reco", ABOUT.hide_recommendations || !R.length);
     if (R.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((n + 1) % R.length), 7000);
     const tags = a => a.map(s => `<span>${esc(s)}</span>`).join("");
-    const sw = ABOUT.software || [], sk = ABOUT.skills || [], xp = (ABOUT.experience || []).filter(j => !j.hidden);
+    const sw = ABOUT.software || [], sk = ABOUT.skills || [], xp = (ABOUT.experience || []).filter(j => !j.is_hidden);
     $("#software").innerHTML = tags(sw);
     $("#skills").innerHTML = tags(sk);
     hideSec("#software", ABOUT.hide_software || !sw.length);
