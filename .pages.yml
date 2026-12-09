@@ -14,6 +14,10 @@ content:
       - { name: artstation, label: ArtStation URL, type: string }
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: hero, label: Landing page image, type: image }
+      - { name: hero_title, label: Landing page heading, type: text }
+      - { name: hero_text, label: Landing page paragraph, type: text }
+      - { name: hero_button_1, label: Landing page green button text, type: string }
+      - { name: hero_button_2, label: Landing page second button text, type: string }
 
   - name: projects
     label: Portfolio projects
