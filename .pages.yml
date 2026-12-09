@@ -53,6 +53,13 @@ content:
               - { name: texture_size, label: Texture Size, type: string }
               - { name: workflow, label: Workflow, type: string }
               - { name: target_engine, label: Target Engine, type: string }
+              - name: collaborators
+                label: Collaborators
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Name, type: string }
+                  - { name: link, label: Link (optional, starts with https://), type: string }
 
   - name: posts
     label: Blog posts
