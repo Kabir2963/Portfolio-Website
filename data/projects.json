@@ -1,6 +1,7 @@
 {
   "projects": [
     {
+      "is_hidden": false,
       "title": "Interceptor Drone",
       "slug": "interceptor-drone",
       "year": "2026",
@@ -42,10 +43,17 @@
       "specs": {
         "materials": "1",
         "texture_size": "2048x2048",
-        "workflow": "PBR Metal/Roughness"
+        "workflow": "PBR Metal/Roughness",
+        "collaborators": [
+          {
+            "name": "Javier Benitez",
+            "link": "https://www.artstation.com/javi"
+          }
+        ]
       }
     },
     {
+      "is_hidden": false,
       "title": "AR15",
       "slug": "ar15",
       "year": "2026",
