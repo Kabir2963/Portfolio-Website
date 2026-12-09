@@ -1,19 +1,24 @@
 {
+  "hide_summary": false,
   "summary": "Write a short summary about yourself here. Mention your experience, the kind of work you do and what you are best at.",
+  "hide_recommendations": true,
   "recommendations": [
     {
+      "is_hidden": false,
       "name": "Person Name",
       "role": "Job title @ Company",
       "date": "March 04, 2014",
       "text": "Replace this with a recommendation from a colleague or client."
     },
     {
+      "is_hidden": false,
       "name": "Second Person",
       "role": "Job title @ Company",
       "date": "May 12, 2015",
       "text": "Add a second recommendation here."
     }
   ],
+  "hide_software": false,
   "software": [
     "Plasticity",
     "Moi3D",
@@ -22,6 +27,7 @@
     "Substance Painter",
     "Marmoset Toolbag"
   ],
+  "hide_skills": false,
   "skills": [
     "3D Modelling",
     "Texturing",
@@ -30,8 +36,10 @@
     "Retopology",
     "Weapon Modelling"
   ],
+  "hide_experience": true,
   "experience": [
     {
+      "is_hidden": false,
       "title": "Student",
       "company": "Student",
       "period": "Student",
